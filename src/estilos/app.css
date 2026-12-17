@@ -698,3 +698,18 @@ h2 {
 .cifras .cifra:last-child {
   flex: 1.6;
 }
+/* El mensaje de entrega se puede seleccionar y copiar a mano. */
+.vista-previa {
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+}
+
+.nota-aviso {
+  margin: -0.25rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radio);
+  background: #fbe4da;
+  color: var(--chocolate, #482F29);
+  font-size: 0.95rem;
+}

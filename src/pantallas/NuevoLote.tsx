@@ -6,8 +6,8 @@ import { ElegirModelo } from '../componentes/ElegirModelo'
 import { Marco, MensajeError } from '../componentes/Marco'
 import { buscarLotesIguales, crearLote } from '../datos/consultas'
 import type { Lote, Modelo } from '../datos/tipos'
-import { ordenarModelosPorUso } from '../logica/derivados'
-import { calcularImporte, formatearSoles, leerCantidad, leerMonto, montoParaCampo } from '../logica/dinero'
+import { ordenarModelosPorUso, ultimaTarifa } from '../logica/derivados'
+import { aCentimos, calcularImporte, formatearSoles, leerCantidad, leerMonto, montoParaCampo } from '../logica/dinero'
 import { formatearFecha, hoyLima } from '../logica/fechas'
 
 export function NuevoLote() {
@@ -43,9 +43,14 @@ export function NuevoLote() {
   const importe = cant !== null && tar !== null ? calcularImporte(cant, tar) : null
   const listo = Boolean(modeloId && clienteId && fecha && cant !== null && tar !== null)
 
+  // Tarifa de referencia: la del último lote de ese modelo o, si no hay, la habitual.
+  const modelo = modelos.find((m) => m.id === modeloId)
+  const referencia = modelo ? (ultimaTarifa(modelo.id, lotes) ?? modelo.tarifa_habitual) : null
+  const tarifaDistinta = tar !== null && referencia !== null && aCentimos(tar) !== aCentimos(referencia)
+
   function elegirModelo(m: Modelo) {
     setModeloId(m.id)
-    setTarifa(montoParaCampo(m.tarifa_habitual))
+    setTarifa(montoParaCampo(ultimaTarifa(m.id, lotes) ?? m.tarifa_habitual))
     setRepetidos([])
     window.setTimeout(() => campoCantidad.current?.focus(), 50)
   }
@@ -122,6 +127,14 @@ export function NuevoLote() {
         <span>Tarifa por prenda (S/)</span>
         <input inputMode="decimal" value={tarifa} placeholder="Elige un modelo" onChange={(e) => setTarifa(e.target.value)} />
       </label>
+      {tarifaDistinta && modelo && referencia !== null && (
+        <p className="nota-aviso" role="status">
+          Es distinta a la última de {modelo.nombre} ({formatearSoles(referencia)}). Revísala antes de guardar.
+        </p>
+      )}
+      {modelo && !tarifaDistinta && (
+        <p className="suave">¿Aún no saben el precio? Deja esta tarifa y corrígela en el lote antes de entregar.</p>
+      )}
 
       <div className="total" aria-live="polite">
         <span>Importe</span>

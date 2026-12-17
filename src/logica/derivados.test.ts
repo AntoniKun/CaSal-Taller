@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { agruparPorSemana, ordenarModelosPorUso, resumenSemana, ultimoPorPersona } from './derivados'
+import { agruparPorSemana, ordenarModelosPorUso, resumenSemana, ultimaTarifa, ultimoPorPersona } from './derivados'
 
 const lote = (o: Partial<Parameters<typeof resumenSemana>[0][number]>) => ({
   id: 'x',
@@ -64,5 +64,27 @@ describe('agrupar por semana', () => {
       ['2026-12-14', ['b', 'c']],
       ['2026-12-07', ['a']], // el 08/12 es martes: su semana empieza el lunes 07/12
     ])
+  })
+})
+
+describe('última tarifa de un modelo', () => {
+  const t = (o: { tarifa: number; fecha_recojo: string; creado_en?: string; anulado_en?: string | null; modelo_id?: string }) => ({
+    modelo_id: 'm1',
+    creado_en: '2026-12-17T15:00:00Z',
+    anulado_en: null,
+    ...o,
+  })
+  it('toma el lote vigente más reciente de ese modelo', () => {
+    const lotes = [
+      t({ tarifa: 2.3, fecha_recojo: '2026-12-10' }),
+      t({ tarifa: 2.5, fecha_recojo: '2026-12-15', creado_en: '2026-12-15T10:00:00Z' }),
+      t({ tarifa: 2.6, fecha_recojo: '2026-12-15', creado_en: '2026-12-15T18:00:00Z' }),
+      t({ tarifa: 9, fecha_recojo: '2026-12-16', anulado_en: '2026-12-16T10:00:00Z' }),
+      t({ tarifa: 1, fecha_recojo: '2026-12-17', modelo_id: 'm2' }),
+    ]
+    expect(ultimaTarifa('m1', lotes)).toBe(2.6)
+  })
+  it('sin lotes previos no propone nada', () => {
+    expect(ultimaTarifa('m3', [])).toBeNull()
   })
 })

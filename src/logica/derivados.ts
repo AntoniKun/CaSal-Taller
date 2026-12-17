@@ -66,3 +66,24 @@ export function agruparPorSemana<L extends LoteBase>(lotes: L[]): { semana: stri
     .sort(([a], [b]) => (a < b ? 1 : -1))
     .map(([semana, ls]) => ({ semana, lotes: ls }))
 }
+
+/**
+ * Tarifa del lote más reciente de ese modelo (por fecha de recojo y, si empatan, por registro).
+ * Sirve para proponer la tarifa al registrar, porque los precios cambian seguido.
+ */
+export function ultimaTarifa<L extends { modelo_id: string; tarifa: number; fecha_recojo: string; creado_en: string; anulado_en: string | null }>(
+  modeloId: string,
+  lotes: L[],
+): number | null {
+  let ultimo: L | null = null
+  for (const l of vigentes(lotes)) {
+    if (l.modelo_id !== modeloId) continue
+    if (
+      !ultimo ||
+      l.fecha_recojo > ultimo.fecha_recojo ||
+      (l.fecha_recojo === ultimo.fecha_recojo && l.creado_en > ultimo.creado_en)
+    )
+      ultimo = l
+  }
+  return ultimo ? ultimo.tarifa : null
+}
