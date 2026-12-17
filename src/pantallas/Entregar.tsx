@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { useAviso, useDatos } from '../app/contextos'
 import { useNombres } from '../app/nombres'
+import { copiarTexto } from '../app/portapapeles'
 import { Marco, MensajeError } from '../componentes/Marco'
 import { entregarLotes } from '../datos/consultas'
 import { vigentes } from '../logica/derivados'
@@ -33,34 +34,6 @@ function guardarEntrega(mensaje: string | null) {
   }
 }
 
-/** Copia con la API moderna y, si no se puede (página sin https), con el método antiguo. */
-async function copiarTexto(texto: string): Promise<boolean> {
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(texto)
-      return true
-    }
-  } catch {
-    // Se intenta el método antiguo.
-  }
-  const area = document.createElement('textarea')
-  area.value = texto
-  area.setAttribute('readonly', '')
-  area.style.position = 'fixed'
-  area.style.opacity = '0'
-  document.body.appendChild(area)
-  area.select()
-  area.setSelectionRange(0, texto.length)
-  let ok = false
-  try {
-    ok = document.execCommand('copy')
-  } catch {
-    ok = false
-  }
-  area.remove()
-  return ok
-}
-
 export function Entregar() {
   const { lotes, clientes, recargar } = useDatos()
   const nombres = useNombres()
@@ -87,8 +60,11 @@ export function Entregar() {
     .filter((l) => l.cliente_id === clienteId)
     .sort((a, b) => (a.fecha_recojo < b.fecha_recojo ? -1 : 1))
   const elegidos = enProceso.filter((l) => marcados.has(l.id))
+  // Algunos clientes fijan el precio al pagar: su mensaje va solo con modelo y cantidad.
+  const conPrecios = clientes.find((c) => c.id === clienteId)?.mostrar_precios ?? true
   const mensaje = armarMensajeEntrega({
     fecha,
+    conPrecios,
     partidas: elegidos.map((l) => ({ modelo: nombres.modelo(l.modelo_id), cantidad: l.cantidad, tarifa: l.tarifa })),
   })
   const prendas = elegidos.reduce((t, l) => t + l.cantidad, 0)

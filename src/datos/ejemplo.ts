@@ -37,7 +37,7 @@ const categoria = (id: string, ambito: 'taller' | 'casa', nombre: string): Categ
 
 export const datosEjemplo: EstadoDatos = {
   personas: [ana, jorge, rosa],
-  clientes: [{ id: 'c1', nombre: 'Cliente Demo', predeterminado: true, activo: true, creado_por: null, ...aud }],
+  clientes: [{ id: 'c1', nombre: 'Cliente Demo', predeterminado: true, mostrar_precios: true, activo: true, creado_por: null, ...aud }],
   modelos: [
     { id: 'm1', nombre: 'Cargo', tarifa_habitual: 2.5, cliente_id: 'c1', activo: true, creado_por: null, ...aud },
     { id: 'm2', nombre: 'Jogger', tarifa_habitual: 2.2, cliente_id: 'c1', activo: true, creado_por: null, ...aud },

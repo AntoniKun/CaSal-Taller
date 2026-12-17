@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { Cargando } from '../componentes/Marco'
+import { ArmarLista } from '../pantallas/ArmarLista'
 import { Cobro } from '../pantallas/Cobro'
 import { EditarLote } from '../pantallas/EditarLote'
 import { Entrar } from '../pantallas/Entrar'
@@ -25,6 +26,7 @@ export function Pantallas() {
       <Route path="/lotes/:id" element={<EditarLote />} />
       <Route path="/entregar" element={<Entregar />} />
       <Route path="/cobro" element={<Cobro />} />
+      <Route path="/cobro/lista" element={<ArmarLista />} />
       <Route path="/gastos" element={<Gastos />} />
       <Route path="/gastos/nuevo" element={<NuevoGasto />} />
       <Route path="/gastos/:id" element={<EditarGasto />} />

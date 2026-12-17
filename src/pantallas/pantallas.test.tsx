@@ -4,9 +4,10 @@ import type { ReactNode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { describe, expect, it } from 'vitest'
-import { ContextoDatos, ContextoSesion } from '../app/contextos'
+import { ContextoDatos, ContextoSesion, type EstadoDatos } from '../app/contextos'
 import { ana, datosEjemplo as datos, rosa } from '../datos/ejemplo'
 import type { Persona } from '../datos/tipos'
+import { ArmarLista } from './ArmarLista'
 import { Cobro } from './Cobro'
 import { EditarLote } from './EditarLote'
 import { Entrar } from './Entrar'
@@ -18,10 +19,10 @@ import { NuevoGasto } from './NuevoGasto'
 import { NuevoLote } from './NuevoLote'
 import { Revision } from './Revision'
 
-function dibujar(pantalla: ReactNode, ruta = '/', persona: Persona = rosa, patron = '*'): string {
+function dibujar(pantalla: ReactNode, ruta = '/', persona: Persona = rosa, patron = '*', conDatos: EstadoDatos = datos): string {
   return renderToString(
     <ContextoSesion.Provider value={{ cargando: false, sesion: null, persona, aviso: null, salir: async () => {} }}>
-      <ContextoDatos.Provider value={datos}>
+      <ContextoDatos.Provider value={conDatos}>
         <MemoryRouter initialEntries={[ruta]}>
           <Routes>
             <Route path={patron} element={pantalla} />
@@ -101,6 +102,33 @@ describe('pantallas', () => {
     expect(t).toContain('Jogger · 45')
     expect(t).not.toContain('Cargo · 60')
     expect(t).toContain('Guardar cobro')
+  })
+
+  it('Cobro: elegir por fechas, medio de pago con Yape por defecto y enlace a la lista', () => {
+    const html = dibujar(<Cobro />)
+    const t = texto(html)
+    expect(t).toContain('Todo lo pendiente')
+    expect(t).toContain('Entre fechas')
+    expect(t).toContain('Armar lista para la clienta')
+    expect(t).toContain('Cómo pagaron')
+    expect(html).toMatch(/aria-checked="true"[^>]*>Yape</)
+    expect(html).toMatch(/aria-checked="false"[^>]*>Efectivo</)
+  })
+
+  it('Armar lista: solo entregados por cobrar, con montos si el cliente muestra precios', () => {
+    const t = texto(dibujar(<ArmarLista />))
+    expect(t).toContain('Jogger · 45')
+    expect(t).not.toContain('Cargo · 60')
+    expect(t).toContain('S/ 99,00')
+    expect(t).toContain('Ambos')
+    expect(t).toContain('No registra ningún cobro')
+  })
+
+  it('Armar lista sin precios para el cliente que no los muestra', () => {
+    const sinPrecios = { ...datos, clientes: datos.clientes.map((c) => ({ ...c, mostrar_precios: false })) }
+    const t = texto(dibujar(<ArmarLista />, '/', rosa, '*', sinPrecios))
+    expect(t).toContain('Jogger · 45')
+    expect(t).not.toContain('S/')
   })
 
   it('Gastos y nuevo gasto', () => {

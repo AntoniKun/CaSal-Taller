@@ -1,19 +1,18 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { useAviso, useDatos, useSesion } from '../app/contextos'
-import { useNombres } from '../app/nombres'
 import { Anular } from '../componentes/Anular'
+import { ElegirLotes } from '../componentes/ElegirLotes'
 import { Marco, MensajeError } from '../componentes/Marco'
 import { anularCobro, cargarCobros, registrarCobro } from '../datos/consultas'
-import type { CobroResumen } from '../datos/tipos'
+import { MEDIOS, type CobroResumen, type MedioPago } from '../datos/tipos'
 import { vigentes } from '../logica/derivados'
 import { formatearSoles, leerMonto, montoParaCampo, sumarMontos } from '../logica/dinero'
-import { formatearDiaMes, formatearFecha, hoyLima } from '../logica/fechas'
+import { formatearFecha, hoyLima } from '../logica/fechas'
 
 export function Cobro() {
   const { lotes, clientes, version, recargar } = useDatos()
   const { persona } = useSesion()
-  const nombres = useNombres()
   const avisar = useAviso()
   const navegar = useNavigate()
 
@@ -26,6 +25,7 @@ export function Cobro() {
   const [monto, setMonto] = useState('')
   const [nota, setNota] = useState('')
   const [fecha, setFecha] = useState(hoyLima())
+  const [medio, setMedio] = useState<MedioPago>('yape')
   const [error, setError] = useState<string | null>(null)
   const [guardando, setGuardando] = useState(false)
   const [cobros, setCobros] = useState<CobroResumen[]>([])
@@ -49,13 +49,6 @@ export function Cobro() {
   const recibido = leerMonto(monto)
   const diferencia = recibido === null ? null : sumarMontos([recibido, -calculado])
 
-  function alternar(id: string) {
-    const nuevo = new Set(marcados)
-    if (nuevo.has(id)) nuevo.delete(id)
-    else nuevo.add(id)
-    setMarcados(nuevo)
-  }
-
   async function guardar() {
     if (elegidos.length === 0 || recibido === null) {
       setError('Marca los lotes pagados y escribe el monto recibido.')
@@ -70,6 +63,7 @@ export function Cobro() {
         lotes: elegidos.map((l) => l.id),
         fecha,
         nota: nota.trim() || null,
+        medio,
       })
       avisar('Guardado')
       await recargar()
@@ -116,35 +110,18 @@ export function Cobro() {
         </label>
       )}
 
+      {pendientes.length > 0 && (
+        <Link to={`/cobro/lista?cliente=${clienteId}`} className="boton secundario">
+          Armar lista para la clienta
+        </Link>
+      )}
+
       {pendientes.length === 0 ? (
         <p className="vacio">No hay lotes entregados por cobrar.</p>
       ) : (
         <>
           <p className="suave">Marca los lotes que se pagaron.</p>
-          <ul className="lista">
-            {pendientes.map((l) => (
-              <li key={l.id}>
-                <button
-                  className={`fila ${marcados.has(l.id) ? 'marcada' : ''}`}
-                  role="checkbox"
-                  aria-checked={marcados.has(l.id)}
-                  onClick={() => alternar(l.id)}
-                >
-                  <span className="casilla">{marcados.has(l.id) ? '✓' : ''}</span>
-                  <div className="principal">
-                    <div className="titulo">
-                      {nombres.modelo(l.modelo_id)} · {l.cantidad}
-                    </div>
-                    <div className="suave">
-                      Entregado el {l.fecha_entrega ? formatearDiaMes(l.fecha_entrega) : '—'}
-                      {l.fecha_aproximada ? ' (aprox.)' : ''}
-                    </div>
-                  </div>
-                  <span className="monto">{formatearSoles(l.importe)}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
+          <ElegirLotes lotes={pendientes} marcados={marcados} alCambiar={setMarcados} />
 
           <div className="total">
             <span>Calculado</span>
@@ -186,6 +163,22 @@ export function Cobro() {
             <span>{diferencia ? 'Motivo de la diferencia' : 'Nota (opcional)'}</span>
             <input value={nota} onChange={(e) => setNota(e.target.value)} />
           </label>
+          <section className="campo">
+            <span>Cómo pagaron</span>
+            <div className="opciones" role="radiogroup" aria-label="Cómo pagaron">
+              {(Object.keys(MEDIOS) as MedioPago[]).map((m) => (
+                <button
+                  key={m}
+                  role="radio"
+                  aria-checked={medio === m}
+                  className={`opcion ${medio === m ? 'elegida' : ''}`}
+                  onClick={() => setMedio(m)}
+                >
+                  {MEDIOS[m]}
+                </button>
+              ))}
+            </div>
+          </section>
           <label className="campo">
             <span>Fecha del pago</span>
             <input type="date" value={fecha} max={hoyLima()} onChange={(e) => setFecha(e.target.value)} />
@@ -215,7 +208,7 @@ export function Cobro() {
                   >
                     <div className="principal">
                       <div className="titulo">
-                        {formatearFecha(c.fecha)} · {formatearSoles(c.monto)}
+                        {formatearFecha(c.fecha)} · {formatearSoles(c.monto)} · {MEDIOS[c.medio] ?? c.medio}
                       </div>
                       <div className="suave">
                         {c.lotes} lotes · {c.prendas} prendas · calculado {formatearSoles(c.calculado)}

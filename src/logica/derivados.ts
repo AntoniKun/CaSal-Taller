@@ -87,3 +87,13 @@ export function ultimaTarifa<L extends { modelo_id: string; tarifa: number; fech
   }
   return ultimo ? ultimo.tarifa : null
 }
+
+/**
+ * Lotes entregados entre dos fechas de entrega, ambas incluidas.
+ * Una fecha vacía no limita ese lado.
+ */
+export function entregadosEntre<L extends { fecha_entrega: string | null }>(lotes: L[], desde: string, hasta: string): L[] {
+  return lotes.filter(
+    (l) => l.fecha_entrega !== null && (!desde || l.fecha_entrega >= desde) && (!hasta || l.fecha_entrega <= hasta),
+  )
+}

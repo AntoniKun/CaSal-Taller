@@ -11,7 +11,7 @@ import {
   inicioSemana,
   sumarDias,
 } from './fechas'
-import { agruparPartidas, armarMensajeEntrega, enlaceWhatsApp } from './mensaje'
+import { agruparPartidas, armarListaTrabajo, armarMensajeEntrega, enlaceWhatsApp } from './mensaje'
 
 describe('dinero', () => {
   it('calcula el importe sin errores de redondeo', () => {
@@ -172,5 +172,90 @@ describe('csv', () => {
 
   it('respeta el orden de columnas pedido', () => {
     expect(aCSV([{ a: 1, b: 2 }], ['b', 'a'])).toBe('﻿b,a\r\n2,1\r\n')
+  })
+})
+
+describe('mensajes sin precios', () => {
+  it('el mensaje de entrega muestra solo modelo y cantidad, y junta tarifas distintas', () => {
+    const texto = armarMensajeEntrega({
+      fecha: '2026-12-17',
+      conPrecios: false,
+      partidas: [
+        { modelo: 'Correa', cantidad: 60, tarifa: 2.3 },
+        { modelo: 'Correa', cantidad: 49, tarifa: 2.5 },
+        { modelo: 'Lino', cantidad: 87, tarifa: 2.3 },
+      ],
+    })
+    expect(texto).toBe(
+      ['*CaSal · Entrega de lote*', 'Fecha: 17/12/2026', '', '- *Correa*: 109', '- *Lino*: 87', '', '*Total: 196 prendas*', '', 'Gracias 🙏'].join('\n'),
+    )
+    expect(texto).not.toContain('S/')
+  })
+})
+
+describe('lista de trabajo', () => {
+  const entregas = [
+    { fecha: '2026-12-10', modelo: 'Correa', cantidad: 109, tarifa: 2.3 },
+    { fecha: '2026-12-03', modelo: 'Correa', cantidad: 93, tarifa: 2.3 },
+    { fecha: '2026-12-03', modelo: 'Lino', cantidad: 87, tarifa: 2.3 },
+  ]
+
+  it('ambos formatos y sin precios', () => {
+    expect(armarListaTrabajo({ entregas, formato: 'ambos', conPrecios: false })).toBe(
+      [
+        '*CaSal · Trabajo entregado*',
+        'Del 03/12/2026 al 10/12/2026',
+        '',
+        '*03/12*',
+        '- Correa: 93',
+        '- Lino: 87',
+        '*10/12*',
+        '- Correa: 109',
+        '',
+        '*Por modelo*',
+        '- Correa: 202',
+        '- Lino: 87',
+        '',
+        '*Total: 289 prendas*',
+        '',
+        'Gracias 🙏',
+      ].join('\n'),
+    )
+  })
+
+  it('solo por modelo, con precios', () => {
+    expect(armarListaTrabajo({ entregas, formato: 'modelo', conPrecios: true })).toBe(
+      [
+        '*CaSal · Trabajo entregado*',
+        'Del 03/12/2026 al 10/12/2026',
+        '',
+        '- Correa: 202 × S/ 2,30 = S/ 464,60',
+        '- Lino: 87 × S/ 2,30 = S/ 200,10',
+        '',
+        '*Total: 289 prendas · S/ 664,70*',
+        '',
+        'Gracias 🙏',
+      ].join('\n'),
+    )
+  })
+
+  it('solo por fecha y un solo día', () => {
+    const texto = armarListaTrabajo({ entregas: entregas.slice(1), formato: 'fecha', conPrecios: false })
+    expect(texto).toContain('Fecha: 03/12/2026')
+    expect(texto).not.toContain('Por modelo')
+    expect(texto).toContain('*Total: 180 prendas*')
+  })
+
+  it('con precios separa tarifas distintas del mismo modelo', () => {
+    const texto = armarListaTrabajo({
+      entregas: [
+        { fecha: '2026-12-03', modelo: 'Correa', cantidad: 10, tarifa: 2.3 },
+        { fecha: '2026-12-03', modelo: 'Correa', cantidad: 10, tarifa: 2.5 },
+      ],
+      formato: 'modelo',
+    })
+    expect(texto).toContain('- Correa: 10 × S/ 2,30 = S/ 23,00')
+    expect(texto).toContain('- Correa: 10 × S/ 2,50 = S/ 25,00')
+    expect(texto).toContain('*Total: 20 prendas · S/ 48,00*')
   })
 })

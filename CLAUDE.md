@@ -21,7 +21,7 @@ Este archivo es público, igual que el repositorio.
 
 - `src/app` rutas, proveedores (sesión, datos compartidos con tiempo real, avisos) y contextos.
 - `src/pantallas` una pantalla por archivo, más `pantallas.test.tsx`, que las dibuja con datos ficticios.
-- `src/componentes` piezas reutilizables (`Marco`, `ElegirModelo`, `Anular`).
+- `src/componentes` piezas reutilizables (`Marco`, `ElegirModelo`, `ElegirLotes`, `Anular`).
 - `src/datos` cliente de Supabase, consultas y tipos.
 - `src/logica` funciones puras con pruebas (montos, fechas, semana, mensaje de WhatsApp, duplicados, CSV, historial).
 - `supabase/migrations` esquema, reglas de acceso y funciones (`entregar_lotes`, `registrar_cobro`, `anular_cobro`).

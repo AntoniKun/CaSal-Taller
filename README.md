@@ -13,8 +13,9 @@ App web instalable (PWA) para un taller familiar de confección. Reemplaza la li
 | **Inicio** | Prendas e importe de la semana, lo último que registró cada uno y los lotes en proceso. |
 | **Nuevo lote** | Modelo (primero los más usados), cantidad y tarifa sugerida. Avisa si el mismo lote ya se registró ese día. |
 | **Lotes** | Lista por semana con su estado: en proceso, entregado o cobrado. Se corrige o se anula. |
-| **Entregar** | Marca los lotes terminados y arma el mensaje con formato de WhatsApp. |
-| **Cobro** | Registra lo que se cobró de verdad, qué lotes cubre y la diferencia con lo calculado. |
+| **Entregar** | Marca los lotes terminados y arma el mensaje con formato de WhatsApp. Para clientes que fijan el precio al pagar, el mensaje va solo con modelo y cantidad. |
+| **Cobro** | Registra lo que se cobró de verdad, qué lotes cubre, cómo pagaron (Yape por defecto) y la diferencia con lo calculado. Los lotes se eligen todos, entre dos fechas o uno por uno. |
+| **Armar lista** | Desde Cobro: junta varias entregas en un mensaje, por fecha, por modelo o ambos, para cuando la clienta pide la lista antes de pagar. No registra nada. |
 | **Gastos** | Gastos del mes con totales del taller y de la casa por separado. |
 | **Revisión** | Historial de cambios, listas editables (modelos, categorías, clientes, personas) y exportación a CSV. |
 

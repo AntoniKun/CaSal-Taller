@@ -8,6 +8,7 @@ import type {
   CobroResumen,
   Gasto,
   Lote,
+  MedioPago,
   Modelo,
   Persona,
   RegistroHistorial,
@@ -156,6 +157,7 @@ export async function registrarCobro(datos: {
   lotes: string[]
   fecha: string
   nota: string | null
+  medio: MedioPago
 }): Promise<string> {
   const { data, error } = await supabase.rpc('registrar_cobro', {
     p_cliente_id: datos.cliente_id,
@@ -163,6 +165,7 @@ export async function registrarCobro(datos: {
     p_lotes: datos.lotes,
     p_fecha: datos.fecha,
     p_nota: datos.nota ?? undefined,
+    p_medio: datos.medio,
   })
   fallo(error, 'guardar el cobro')
   return data as string

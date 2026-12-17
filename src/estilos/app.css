@@ -713,3 +713,28 @@ h2 {
   color: var(--chocolate, #482F29);
   font-size: 0.95rem;
 }
+
+/* Elegir lotes: botón de fechas abierto y el rango. */
+.boton.secundario.activo {
+  border-color: var(--terracota, #BF6047);
+  color: var(--terracota, #BF6047);
+}
+
+.rango-fechas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rango-fechas input[type='date'] {
+  width: 100%;
+  min-width: 0;
+}
+
+.rango-fechas .botones {
+  flex-direction: column;
+}
+
+.rango-fechas .campo {
+  min-width: 0;
+}

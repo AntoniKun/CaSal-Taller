@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { agruparPorSemana, ordenarModelosPorUso, resumenSemana, ultimaTarifa, ultimoPorPersona } from './derivados'
+import { agruparPorSemana, entregadosEntre, ordenarModelosPorUso, resumenSemana, ultimaTarifa, ultimoPorPersona } from './derivados'
 
 const lote = (o: Partial<Parameters<typeof resumenSemana>[0][number]>) => ({
   id: 'x',
@@ -86,5 +86,25 @@ describe('última tarifa de un modelo', () => {
   })
   it('sin lotes previos no propone nada', () => {
     expect(ultimaTarifa('m3', [])).toBeNull()
+  })
+})
+
+describe('entregados entre fechas', () => {
+  const lotes = [
+    { id: 'a', fecha_entrega: '2026-12-01' },
+    { id: 'b', fecha_entrega: '2026-12-08' },
+    { id: 'c', fecha_entrega: '2026-12-14' },
+    { id: 'd', fecha_entrega: null },
+  ]
+  const ids = (l: { id: string }[]) => l.map((x) => x.id)
+  it('incluye ambos extremos', () => {
+    expect(ids(entregadosEntre(lotes, '2026-12-01', '2026-12-08'))).toEqual(['a', 'b'])
+  })
+  it('una fecha vacía no limita ese lado', () => {
+    expect(ids(entregadosEntre(lotes, '', '2026-12-08'))).toEqual(['a', 'b'])
+    expect(ids(entregadosEntre(lotes, '2026-12-08', ''))).toEqual(['b', 'c'])
+  })
+  it('nunca incluye lotes sin fecha de entrega', () => {
+    expect(ids(entregadosEntre(lotes, '', ''))).toEqual(['a', 'b', 'c'])
   })
 })

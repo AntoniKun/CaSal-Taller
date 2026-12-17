@@ -3,6 +3,7 @@
 export type Rol = 'registra' | 'revisa'
 export type Ambito = 'taller' | 'casa'
 export type EstadoLote = 'en_proceso' | 'entregado' | 'cobrado'
+export type MedioPago = 'yape' | 'efectivo' | 'otro'
 
 interface Auditoria {
   creado_por: string | null
@@ -28,6 +29,8 @@ export interface Cliente extends Auditoria {
   id: string
   nombre: string
   predeterminado: boolean
+  /** Si es falso, los mensajes para este cliente van sin precios. */
+  mostrar_precios: boolean
   activo: boolean
 }
 
@@ -67,6 +70,7 @@ export interface Cobro extends Auditoria, Anulable {
   fecha: string
   monto: number
   nota: string | null
+  medio: MedioPago
 }
 
 export interface CobroResumen {
@@ -82,6 +86,7 @@ export interface CobroResumen {
   prendas: number
   calculado: number
   diferencia: number
+  medio: MedioPago
 }
 
 export interface Gasto extends Auditoria, Anulable {
@@ -101,6 +106,12 @@ export interface RegistroHistorial {
   en: string
   antes: Record<string, unknown> | null
   despues: Record<string, unknown> | null
+}
+
+export const MEDIOS: Record<MedioPago, string> = {
+  yape: 'Yape',
+  efectivo: 'Efectivo',
+  otro: 'Otro',
 }
 
 export const ESTADOS: Record<EstadoLote, string> = {

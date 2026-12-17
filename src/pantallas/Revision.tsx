@@ -270,6 +270,14 @@ function Catalogos() {
                   <button className="principal enlace" style={{ textAlign: 'left', textDecoration: 'none' }} onClick={() => abrir(c.id, c.nombre)}>
                     <span className="titulo">{c.nombre}</span>
                     {c.predeterminado && <span className="suave"> · por defecto</span>}
+                    {!c.mostrar_precios && <span className="suave"> · mensajes sin precios</span>}
+                  </button>
+                  <button
+                    className="enlace"
+                    title="Si se quitan, los mensajes de entrega y la lista van solo con modelo y cantidad"
+                    onClick={() => void hacer(() => guardarCatalogo('clientes', c.id, { mostrar_precios: !c.mostrar_precios }))}
+                  >
+                    {c.mostrar_precios ? 'Quitar precios' : 'Mostrar precios'}
                   </button>
                   {!c.predeterminado && c.activo && (
                     <button
