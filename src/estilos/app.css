@@ -502,3 +502,199 @@ input.numero {
   place-items: center;
   color: var(--gris);
 }
+
+/* --- Estilo moderno y minimalista ---------------------------------------------- */
+
+:root {
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --borde: rgb(72 47 41 / 10%);
+  --sombra: 0 1px 2px rgb(72 47 41 / 6%), 0 4px 14px rgb(72 47 41 / 7%);
+  --radio: 18px;
+}
+
+.cabecera {
+  background: rgb(247 237 223 / 88%);
+  color: var(--chocolate);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--borde);
+  min-height: 3.75rem;
+}
+
+.cabecera h1 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.cabecera .volver {
+  color: var(--chocolate);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  margin-left: -0.5rem;
+}
+
+.cabecera .volver:active {
+  background: var(--arena-claro);
+}
+
+.cabecera .monograma {
+  border-radius: 9px;
+}
+
+.contenido {
+  animation: aparecer 0.22s ease-out;
+}
+
+.navegacion {
+  background: rgb(255 250 243 / 92%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--borde);
+}
+
+.navegacion a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.55rem 0.25rem 0.6rem;
+  font-size: 0.8rem;
+  transition: color 0.15s;
+}
+
+.navegacion a svg {
+  padding: 0.2rem 1.1rem;
+  box-sizing: content-box;
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+
+.navegacion a.active {
+  color: var(--chocolate);
+}
+
+.navegacion a.active svg {
+  background: var(--arena-claro);
+}
+
+.tarjeta,
+.fila {
+  border: 1px solid var(--borde);
+}
+
+.tarjeta.destacada {
+  background: linear-gradient(145deg, #553a33, var(--chocolate));
+  color: var(--lino);
+  border: none;
+  padding: 1.25rem;
+}
+
+.tarjeta.destacada h2 {
+  color: var(--arena);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.tarjeta.destacada .cifra .etiqueta {
+  color: var(--arena);
+}
+
+.tarjeta.destacada .cifra .valor {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.boton,
+.opcion,
+.fila {
+  transition: transform 0.12s ease, background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.boton:active,
+.opcion:active,
+a.fila:active,
+button.fila:active {
+  transform: scale(0.98);
+}
+
+.boton.secundario {
+  border: 1px solid var(--borde);
+  box-shadow: var(--sombra);
+}
+
+.opcion {
+  border-width: 1px;
+  border-color: var(--borde);
+  box-shadow: 0 1px 2px rgb(72 47 41 / 6%);
+}
+
+input,
+textarea,
+select {
+  border-width: 1px;
+  border-color: rgb(72 47 41 / 18%);
+}
+
+h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.aviso {
+  animation: subir 0.25s ease-out;
+}
+
+.girando {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--arena);
+  border-top-color: var(--terracota);
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 0.5rem;
+  vertical-align: -0.2rem;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.cifra .valor,
+.tarjeta.destacada .cifra .valor {
+  white-space: nowrap;
+  font-size: clamp(1.35rem, 7.5vw, 2rem);
+}
+
+.cifras .cifra:last-child {
+  flex: 1.6;
+}

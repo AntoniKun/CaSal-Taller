@@ -15,6 +15,25 @@ import { ProveedorAvisos } from './ProveedorAvisos'
 import { ProveedorDatos } from './ProveedorDatos'
 import { ProveedorSesion } from './ProveedorSesion'
 
+/** Todas las pantallas de la app (también las usa la vista previa de desarrollo). */
+export function Pantallas() {
+  return (
+    <Routes>
+      <Route path="/" element={<Inicio />} />
+      <Route path="/lotes" element={<Lotes />} />
+      <Route path="/lotes/nuevo" element={<NuevoLote />} />
+      <Route path="/lotes/:id" element={<EditarLote />} />
+      <Route path="/entregar" element={<Entregar />} />
+      <Route path="/cobro" element={<Cobro />} />
+      <Route path="/gastos" element={<Gastos />} />
+      <Route path="/gastos/nuevo" element={<NuevoGasto />} />
+      <Route path="/gastos/:id" element={<EditarGasto />} />
+      <Route path="/revision" element={<Revision />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
+}
+
 function Rutas() {
   const { cargando, sesion, persona, aviso } = useSesion()
 
@@ -23,19 +42,7 @@ function Rutas() {
 
   return (
     <ProveedorDatos>
-      <Routes>
-        <Route path="/" element={<Inicio />} />
-        <Route path="/lotes" element={<Lotes />} />
-        <Route path="/lotes/nuevo" element={<NuevoLote />} />
-        <Route path="/lotes/:id" element={<EditarLote />} />
-        <Route path="/entregar" element={<Entregar />} />
-        <Route path="/cobro" element={<Cobro />} />
-        <Route path="/gastos" element={<Gastos />} />
-        <Route path="/gastos/nuevo" element={<NuevoGasto />} />
-        <Route path="/gastos/:id" element={<EditarGasto />} />
-        <Route path="/revision" element={<Revision />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <Pantallas />
     </ProveedorDatos>
   )
 }

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { useDatos } from '../app/contextos'
 import { useNombres } from '../app/nombres'
+import { Icono } from '../componentes/Iconos'
 import { Marco, MensajeError } from '../componentes/Marco'
 import { ESTADOS, type EstadoLote } from '../datos/tipos'
 import { agruparPorSemana, vigentes } from '../logica/derivados'
@@ -34,14 +35,14 @@ export function Lotes() {
       <MensajeError texto={error} />
       <div className="botones">
         <Link to="/entregar" className="boton secundario">
-          Entregar
+          <Icono nombre="entregar" /> Entregar
         </Link>
         <Link to="/cobro" className="boton secundario">
-          Cobro
+          <Icono nombre="cobro" /> Cobro
         </Link>
       </div>
       <Link to="/lotes/nuevo" className="boton">
-        + Lote
+        <Icono nombre="mas" /> Lote
       </Link>
 
       <div className="opciones" role="radiogroup" aria-label="Filtrar por estado">

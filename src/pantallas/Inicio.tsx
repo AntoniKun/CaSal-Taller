@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { useDatos, useSesion } from '../app/contextos'
 import { useNombres } from '../app/nombres'
+import { Icono } from '../componentes/Iconos'
 import { Marco, MensajeError } from '../componentes/Marco'
 import { resumenSemana, ultimoPorPersona, vigentes } from '../logica/derivados'
 import { formatearSoles } from '../logica/dinero'
@@ -20,7 +21,7 @@ export function Inicio() {
     <Marco titulo={`Hola, ${persona?.nombre ?? ''}`}>
       <MensajeError texto={error} />
 
-      <section className="tarjeta" aria-label="Resumen de la semana">
+      <section className="tarjeta destacada" aria-label="Resumen de la semana">
         <h2>{etiquetaSemana(hoy)}</h2>
         <div className="cifras">
           <div className="cifra">
@@ -35,14 +36,14 @@ export function Inicio() {
       </section>
 
       <Link to="/lotes/nuevo" className="boton grande">
-        + Lote
+        <Icono nombre="mas" tam={28} /> Lote
       </Link>
       <div className="botones">
         <Link to="/entregar" className="boton secundario">
-          Entregar
+          <Icono nombre="entregar" /> Entregar
         </Link>
         <Link to="/gastos/nuevo" className="boton secundario">
-          + Gasto
+          <Icono nombre="mas" /> Gasto
         </Link>
       </div>
 

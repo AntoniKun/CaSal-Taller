@@ -34,7 +34,7 @@ npm run dev
 
 | Comando | Qué hace |
 | --- | --- |
-| `npm run dev` | Servidor de desarrollo. Con `-- --host` se abre desde el celular en la misma red wifi. |
+| `npm run dev` | Servidor de desarrollo. Con `-- --host` se abre desde el celular en la misma red wifi. En `/demo` se ven las pantallas con datos ficticios, sin iniciar sesión (solo en desarrollo). |
 | `npm test` | Pruebas de la lógica y de cada pantalla. |
 | `npm run lint` | Revisión de código (oxlint). |
 | `npm run build` | Versión para publicar en `dist/`. |
