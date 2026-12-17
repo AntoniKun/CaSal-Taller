@@ -33,6 +33,11 @@ export function leerMonto(texto: string): number | null {
   return Number(limpio)
 }
 
+/** Monto listo para un campo editable: «2,50». */
+export function montoParaCampo(monto: number): string {
+  return monto.toFixed(2).replace('.', ',')
+}
+
 /** Lee una cantidad entera positiva. */
 export function leerCantidad(texto: string): number | null {
   const limpio = texto.trim()
