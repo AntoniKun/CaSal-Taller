@@ -4,6 +4,8 @@ App web instalable (PWA) para un taller familiar de confección. Reemplaza la li
 
 > Todos los datos de este repositorio son ficticios.
 
+**Publicada en:** https://casal-taller.pages.dev (Cloudflare Pages, conectada a la base de demostración; se actualiza sola con cada push a `main`).
+
 ## Qué hace
 
 | Pantalla | Para qué |
