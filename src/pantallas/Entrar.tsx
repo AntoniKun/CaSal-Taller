@@ -26,8 +26,8 @@ export function Entrar({ aviso }: { aviso?: string | null }) {
   return (
     <form className="entrar" onSubmit={entrar}>
       <div className="marca">
-        <img src="/favicon.svg" alt="" />
-        <h1>CaSal · Taller</h1>
+        <img src="/logo-casal.png" alt="CaSal" width="200" height="155" />
+        <h1>Taller</h1>
         <p className="suave">Solo se entra una vez en cada celular.</p>
       </div>
       {!configurado && <MensajeError texto="Falta configurar la conexión con Supabase (.env.local)." />}

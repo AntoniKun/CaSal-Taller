@@ -492,8 +492,8 @@ input.numero {
 }
 
 .marca img {
-  width: 96px;
-  height: 96px;
+  width: 200px;
+  height: auto;
 }
 
 .cargando {
