@@ -60,7 +60,16 @@ export function armarMensajeEntrega({
   ].join('\n')
 }
 
-/** Enlace que abre WhatsApp con el texto listo para elegir el chat. */
-export function enlaceWhatsApp(texto: string): string {
-  return `https://wa.me/?text=${encodeURIComponent(texto)}`
+/**
+ * Enlace que abre WhatsApp con el texto listo para elegir el chat.
+ * En el celular se abre la app directo (whatsapp://): el enlace web wa.me
+ * redirige y en esa redirección se dañan los emojis.
+ */
+export function enlaceWhatsApp(texto: string, enCelular = esCelular()): string {
+  const codificado = encodeURIComponent(texto)
+  return enCelular ? `whatsapp://send?text=${codificado}` : `https://api.whatsapp.com/send?text=${codificado}`
+}
+
+function esCelular(): boolean {
+  return typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
 }

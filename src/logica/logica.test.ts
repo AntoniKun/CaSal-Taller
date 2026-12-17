@@ -136,7 +136,11 @@ describe('mensaje de entrega', () => {
   })
 
   it('crea el enlace de WhatsApp', () => {
-    expect(enlaceWhatsApp('*Hola* 1 × 2')).toBe('https://wa.me/?text=*Hola*%201%20%C3%97%202')
+    expect(enlaceWhatsApp('*Hola* 1 × 2', false)).toBe('https://api.whatsapp.com/send?text=*Hola*%201%20%C3%97%202')
+  })
+
+  it('en el celular abre la app directo y conserva el emoji', () => {
+    expect(enlaceWhatsApp('Gracias 🙏', true)).toBe('whatsapp://send?text=Gracias%20%F0%9F%99%8F')
   })
 })
 

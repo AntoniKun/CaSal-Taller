@@ -137,7 +137,13 @@ export function Entregar() {
           <strong>✓ Los lotes quedaron como entregados.</strong> Ahora envía el mensaje:
         </p>
         <pre className="vista-previa">{enviado}</pre>
-        <a className="boton grande" href={enlaceWhatsApp(enviado)} target="_blank" rel="noreferrer">
+        <a
+          className="boton grande"
+          href={enlaceWhatsApp(enviado)}
+          // whatsapp:// abre la app; una pestaña nueva quedaría en blanco.
+          target={enlaceWhatsApp(enviado).startsWith('http') ? '_blank' : undefined}
+          rel="noreferrer"
+        >
           Enviar por WhatsApp
         </a>
         <button className="boton secundario" onClick={() => void copiar(enviado)}>
