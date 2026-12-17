@@ -170,6 +170,11 @@ export async function registrarCobro(datos: {
 
 // --- Cobros --------------------------------------------------------------------
 
+export async function anularCobro(id: string, motivo: string): Promise<void> {
+  const { error } = await supabase.rpc('anular_cobro', { p_cobro: id, p_motivo: motivo || null })
+  fallo(error, 'anular el cobro')
+}
+
 export async function cargarCobros(): Promise<CobroResumen[]> {
   const { data, error } = await supabase.from('v_cobros').select('*').order('fecha', { ascending: false })
   fallo(error, 'cargar los cobros')
@@ -205,6 +210,12 @@ export async function cargarGastos(desde: string, hasta: string): Promise<Gasto[
     .order('creado_en', { ascending: false })
   fallo(error, 'cargar los gastos')
   return ((data ?? []) as Gasto[]).map((g) => ({ ...g, monto: num(g.monto) }))
+}
+
+export async function cargarGasto(id: string): Promise<Gasto | null> {
+  const { data, error } = await supabase.from('gastos').select('*').eq('id', id).maybeSingle()
+  fallo(error, 'cargar el gasto')
+  return data ? { ...(data as Gasto), monto: num((data as Gasto).monto) } : null
 }
 
 export async function crearGasto(datos: {

@@ -1,22 +1,19 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
-import { Cargando, Marco } from '../componentes/Marco'
+import { Cargando } from '../componentes/Marco'
+import { Cobro } from '../pantallas/Cobro'
 import { EditarLote } from '../pantallas/EditarLote'
 import { Entrar } from '../pantallas/Entrar'
+import { Entregar } from '../pantallas/Entregar'
+import { Gastos } from '../pantallas/Gastos'
 import { Inicio } from '../pantallas/Inicio'
 import { Lotes } from '../pantallas/Lotes'
+import { EditarGasto, NuevoGasto } from '../pantallas/NuevoGasto'
 import { NuevoLote } from '../pantallas/NuevoLote'
+import { Revision } from '../pantallas/Revision'
 import { useSesion } from './contextos'
 import { ProveedorAvisos } from './ProveedorAvisos'
 import { ProveedorDatos } from './ProveedorDatos'
 import { ProveedorSesion } from './ProveedorSesion'
-
-function Pendiente({ titulo }: { titulo: string }) {
-  return (
-    <Marco titulo={titulo} volver>
-      <p className="vacio">Esta pantalla llega en el siguiente paso.</p>
-    </Marco>
-  )
-}
 
 function Rutas() {
   const { cargando, sesion, persona, aviso } = useSesion()
@@ -31,11 +28,12 @@ function Rutas() {
         <Route path="/lotes" element={<Lotes />} />
         <Route path="/lotes/nuevo" element={<NuevoLote />} />
         <Route path="/lotes/:id" element={<EditarLote />} />
-        <Route path="/entregar" element={<Pendiente titulo="Entregar" />} />
-        <Route path="/cobro" element={<Pendiente titulo="Cobro" />} />
-        <Route path="/gastos" element={<Pendiente titulo="Gastos" />} />
-        <Route path="/gastos/nuevo" element={<Pendiente titulo="Nuevo gasto" />} />
-        <Route path="/revision" element={<Pendiente titulo="Revisión" />} />
+        <Route path="/entregar" element={<Entregar />} />
+        <Route path="/cobro" element={<Cobro />} />
+        <Route path="/gastos" element={<Gastos />} />
+        <Route path="/gastos/nuevo" element={<NuevoGasto />} />
+        <Route path="/gastos/:id" element={<EditarGasto />} />
+        <Route path="/revision" element={<Revision />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </ProveedorDatos>
